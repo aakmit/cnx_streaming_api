@@ -1,0 +1,233 @@
+{
+    "type": "POLICY_TYPE_SECURITY",
+    "association": "ASSOCIATION_ROLE",
+    "security-policy": {
+        "type": "SECURITY_POLICY_TYPE_DEFAULT",
+        "policy-rule": [
+            {
+                "position": 1,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-http"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_HOST",
+                        "host-address": {
+                            "host-ipv4-address": "10.234.25.23"
+                        }
+                    }
+                },
+                "action": {
+                    "type": "ACTION_ALLOW",
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 2,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-https"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_HOST",
+                        "host-address": {
+                            "host-ipv4-address": "10.234.25.23"
+                        }
+                    }
+                },
+                "action": {
+                    "type": "ACTION_ALLOW",
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 3,
+                "condition": {
+                    "rule-type": "RULE_ANY",
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ALIAS",
+                        "net-group": "cloudguest"
+                    }
+                },
+                "action": {
+                    "type": "ACTION_ALLOW",
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 4,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-dhcp"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ]
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ANY"
+                    }
+                },
+                "action": {
+                    "type": "ACTION_ALLOW",
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 5,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-dns"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ]
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ANY"
+                    }
+                },
+                "action": {
+                    "type": "ACTION_ALLOW",
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 6,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-https"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ALIAS",
+                        "net-group": "controller"
+                    }
+                },
+                 "action": {
+                    "type": "ACTION_DESTINATION_NAT",
+                    "destination-nat": {
+                        "port": 8081
+                    },
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },            
+            {
+                "position": 7,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-http"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ANY"
+                    }
+                },
+                "action": {
+                    "type": "ACTION_DESTINATION_NAT",
+                    "destination-nat": {
+                        "port": 8080
+                    },
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            },
+            {
+                "position": 8,
+                "condition": {
+                    "rule-type": "RULE_NET_SERVICE",
+                    "services": {
+                        "net-service": "svc-https"
+                    },
+                    "source": {
+                        "type": "ADDRESS_ROLE",
+                        "role-list": [
+                            "cnx-guest-logon"
+                        ],
+                        "role-options": {
+                            "options-type": "ADDRESS_USER"
+                        }
+                    },
+                    "destination": {
+                        "type": "ADDRESS_ANY"
+                    }
+                },
+                "action": {
+                    "type": "ACTION_DESTINATION_NAT",
+                    "destination-nat": {
+                        "port": 8081
+                    },
+                    "secondary-actions": {
+                        "log": false
+                    }
+                }
+            }
+        ]
+    }
+}

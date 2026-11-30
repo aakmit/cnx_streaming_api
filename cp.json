@@ -1,0 +1,8 @@
+        {
+            "name": "cp-cloudguest2",
+            "description": "Test CNAC Guest on GW",
+            "external-cp-server-url": "naw1.cloudguest.central.arubanetworks.com:443/portal/cnx.cust-2fc10804142811ed8acd9a1370d6a925/7fcec9e0-5704-4411-ada2-e124a5a4089d/capture",
+            "use-https": true,
+            "default-role": "cnac-captive",
+            "server-group": "sys_central_nac"
+        }

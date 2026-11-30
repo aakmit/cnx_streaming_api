@@ -1,0 +1,24 @@
+# ---- Secrets: never commit ----
+.env
+# Token / credential files (client_id, client_secret, access_token)
+cnx_data.yaml
+cnxop_data.yaml
+cnxop_demo_data.yaml
+central_data.yml
+*_data.yaml
+*_data.yml
+!*.example.yaml
+# Saved access tokens
+temp/
+# Device configs that contain passwords / password hashes
+config_files/ap_sys_setting.json
+config_files/whole_config*.json
+
+# ---- Python / local env ----
+venv*/
+__pycache__/
+*.pyc
+.DS_Store
+
+# ---- Claude Code local files ----
+.claude/settings.local.json

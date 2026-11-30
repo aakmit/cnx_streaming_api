@@ -1,0 +1,30 @@
+{
+  "clis": [
+    "wlan ssid-profile scb-api2",
+    "  essid scb-api2",
+    "  opmode wpa3-aes-ccm-128",
+    "  vlan 130",
+    "  rf-band all",
+    "  type employee",
+    "  captive-portal disable",
+    "  dtim-period 1",
+    "  broadcast-filter none",
+    "  radius-accounting",
+    "  radius-interim-accounting-interval 5",
+    "  inactivity-timeout 1000",
+    "  max-authentication-failures 0",
+    "  blacklist",
+    "  dmo-channel-utilization-threshold 90",
+    "  max-clients-threshold 128",
+    "  enable",
+    "  utf8",
+    "  okc",
+    "  out-of-service vpn-down disable",
+    "  forward-mode l2",
+    "  cluster-name scb-cluster",
+    "  cluster-group-name SCB-API",
+    "wlan access-rule scb-api2",
+    "  utf8",
+    "  rule any any match any any any permit"
+  ]
+}

@@ -1,0 +1,9 @@
+# Copy to cnx_data.yaml (or another name set in .env TOKEN_FILE) and fill in.
+# Exactly one top-level key: new_central.
+new_central:
+  base_url: <your-cluster>.api.central.arubanetworks.com
+  client_id: <client-id>
+  client_secret: <client-secret>
+  # access_token is optional: it is created from client_id/secret and saved here.
+  # On-Prem (CNXOP) only: the SSO token endpoint of that site, e.g.
+  # token_endpoint: https://sso-<site>.example.com/as/token.oauth2
