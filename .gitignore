@@ -22,3 +22,7 @@ __pycache__/
 
 # ---- Claude Code local files ----
 .claude/settings.local.json
+
+# ---- Internal notes (not for the repo) ----
+CLAUDE.md
+.claude/

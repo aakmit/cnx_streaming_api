@@ -1,0 +1,5 @@
+# Installed into ./libs, never into the venv:
+#   pip install --target libs_new -r libs-requirements.txt
+# then re-apply the local pycentral patches listed in CLAUDE.md and swap libs_new -> libs.
+# pycentral pulls in httpx, protobuf, websocket-client, oauthlib>=4, PyYAML, requests, ...
+pycentral==2.0a27
